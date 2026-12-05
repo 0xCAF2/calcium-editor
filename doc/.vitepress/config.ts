@@ -2,11 +2,11 @@ import { defineConfig } from "vitepress"
 
 // https://vitepress.dev/reference/site-config
 export default defineConfig({
-  title: "Caed | Programming",
+  title: "Calcium Editor | Programming",
   description: "A visual programming editor to learn Python on the browser",
   themeConfig: {
     // https://vitepress.dev/reference/default-theme-config
-    socialLinks: [{ icon: "github", link: "https://github.com/0xCAF2/caed" }],
+    socialLinks: [{ icon: "github", link: "https://github.com/0xCAF2/calcium-editor" }],
   },
   locales: {
     root: {
@@ -21,5 +21,5 @@ export default defineConfig({
         "「情報I」擬似言語を学ぶためのブロックエディタです。Python 風のコードを実行できます。",
     },
   },
-  base: "/",
+  base: "/docs/calcium-editor/",
 })

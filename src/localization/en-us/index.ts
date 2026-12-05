@@ -9,7 +9,7 @@ import "../../generator/calcium"
 Blockly.setLocale(Lang)
 
 export class EnUsLocalization implements LocalizedString {
-  helpUrl = "https://help.caed.app/"
+  helpUrl = "https://0xcaf2.dev/docs/calcium-editor/"
 
   savedFile = "Saved file"
   noFiles = "No files saved."

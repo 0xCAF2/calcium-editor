@@ -11,7 +11,7 @@ import "../../generator/pseudo"
 Blockly.setLocale(Lang)
 
 export class JaJpLocalization implements LocalizedString {
-  helpUrl = "https://help.caed.app/ja/"
+  helpUrl = "https://0xcaf2.dev/docs/calcium-editor/ja/"
 
   savedFile = "保存ファイル"
   noFiles = "保存されたファイルはありません。"

@@ -7,7 +7,7 @@ hero:
   actions:
     - theme: brand
       text: カルシウム を使う
-      link: https://caed.app/ja/
+      link: https://0xcaf2.github.io/calcium-editor/ja/
     - theme: alt
       text: ドキュメント & チュートリアル
       link: /ja/tutorial

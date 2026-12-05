@@ -5,9 +5,9 @@ import indexJa from "../public/ja/index.html"
 
 const server = serve({
   routes: {
-    "/": index,
-    "/en/": indexEn,
-    "/ja/": indexJa,
+    "/calcium-editor/": index,
+    "/calcium-editor/en/": indexEn,
+    "/calcium-editor/ja/": indexJa,
   },
   development: {
     hmr: true,

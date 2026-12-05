@@ -1,10 +1,10 @@
 {
-  "name": "caed",
-  "version": "0.12.2",
+  "name": "calcium-editor",
+  "version": "0.12.3",
   "private": true,
   "type": "module",
   "scripts": {
-    "clean": "rm -rf ./docs && git checkout ./docs/CNAME",
+    "clean": "rm -rf ./docs",
     "dev": "bun run dev/index.ts",
     "build": "bun run clean && bun build public/en/index.html --root public --outdir ./docs && bun build public/ja/index.html --root public --outdir ./docs && bun build public/index.html --root public --outdir ./docs",
     "doc:dev": "bunx vitepress dev doc",
