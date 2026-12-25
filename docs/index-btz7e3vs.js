@@ -29381,7 +29381,7 @@ var pseudoAssignArray = {
         helpUrl: "",
         mutator: PSEUDO_ASSIGN_ARRAY_MUTATOR
       });
-      this.itemCount_ = 5;
+      this.itemCount_ = 3;
       this.updateShape_();
     }
   }
@@ -30004,7 +30004,7 @@ common.defineBlocks({
   [PSEUDO_NUMBER_NAME]: {
     init() {
       const dummyInput = this.appendDummyInput();
-      dummyInput.appendField("数値 ");
+      dummyInput.appendField("数 ");
       dummyInput.appendField(new FieldTextInput("0", function(newValue) {
         try {
           const parsedNum = parseNumber(newValue);
@@ -30703,9 +30703,9 @@ calciumGenerator.forBlock["calcium_return"] = (block) => {
 // src/generator/calcium/slice.ts
 var self26 = calciumGenerator;
 calciumGenerator.forBlock["calcium_slice"] = (block) => {
-  let start = self26.valueToCode(block, "START", 0) || '["num", "0"]';
+  let start = self26.valueToCode(block, "START", 0) || "null";
   start = JSON.parse(trimParens(start));
-  let stop = self26.valueToCode(block, "STOP", 0) || '["num", "0"]';
+  let stop = self26.valueToCode(block, "STOP", 0) || "null";
   stop = JSON.parse(trimParens(stop));
   const code = JSON.stringify(["slice", start, stop]);
   return [code, 0];
@@ -30724,7 +30724,7 @@ calciumGenerator.forBlock["calcium_subscript"] = (block) => {
   ref = JSON.parse(trimParens(ref));
   let subCode = self27.valueToCode(block, "SUB", 0) || '["num", "0"]';
   let sub = JSON.parse(trimParens(subCode));
-  if (sub instanceof Array && sub[0] === "slice") {
+  if (Array.isArray(sub) && sub[0] === "slice") {
     const start = sub[1];
     const end = sub[2];
     const code = JSON.stringify(["sub", ref, start, end]);
@@ -30768,9 +30768,10 @@ calciumGenerator.forBlock["pseudo_for_decrement"] = (block) => {
   let stopStr = self29.valueToCode(block, "STOP", 0) || '["num", "0"]';
   let stop = JSON.parse(trimParens(stopStr));
   stop = ["-", stop, ["num", "1"]];
-  let stepStr = self29.valueToCode(block, "STEP", 0) || '["-_", ["num", "1"]]';
+  let stepStr = self29.valueToCode(block, "STEP", 0) || '["num", "1"]';
   let step;
   step = JSON.parse(trimParens(stepStr));
+  step = ["-_", step];
   self29.shiftIndent(1);
   const stmts = self29.statementToCode(block, "STMTS") || JSON.stringify([self29.indent, [], "pass"]) + ",";
   self29.shiftIndent(-1);
@@ -30828,7 +30829,7 @@ calciumGenerator.forBlock["pseudo_input_int"] = (block) => {
     [],
     "=",
     ref,
-    ["call", ["var", "int"], [["call", ["var", "input"], [""]]]]
+    ["call", ["var", "int"], [["call", ["var", "input"], []]]]
   ];
   return JSON.stringify(code) + ",";
 };
@@ -30838,7 +30839,7 @@ var self32 = calciumGenerator;
 calciumGenerator.forBlock["pseudo_input_str"] = (block) => {
   let ref = self32.valueToCode(block, "REF", 0) || '["var", "Data"]';
   ref = JSON.parse(trimParens(ref));
-  const code = [self32.indent, [], "=", ref, ["call", ["var", "input"], [""]]];
+  const code = [self32.indent, [], "=", ref, ["call", ["var", "input"], []]];
   return JSON.stringify(code) + ",";
 };
 
@@ -30941,11 +30942,26 @@ var toolbox = {
         },
         {
           kind: "block",
-          type: "pseudo_str"
+          type: "pseudo_str",
+          fields: {
+            STR: "こんにちは"
+          }
         },
         {
           kind: "block",
-          type: "pseudo_assignment"
+          type: "pseudo_assignment",
+          inputs: {
+            REF: {
+              shadow: {
+                type: "pseudo_variable"
+              }
+            },
+            VALUE: {
+              shadow: {
+                type: "calcium_number"
+              }
+            }
+          }
         },
         {
           kind: "block",
@@ -30959,11 +30975,38 @@ var toolbox = {
       contents: [
         {
           kind: "block",
-          type: "pseudo_arithmetic"
+          type: "pseudo_arithmetic",
+          inputs: {
+            LEFT: {
+              shadow: {
+                type: "pseudo_variable"
+              }
+            },
+            RIGHT: {
+              shadow: {
+                type: "calcium_number",
+                fields: {
+                  NUM: 1
+                }
+              }
+            }
+          }
         },
         {
           kind: "block",
-          type: "pseudo_relational"
+          type: "pseudo_relational",
+          inputs: {
+            LEFT: {
+              shadow: {
+                type: "pseudo_variable"
+              }
+            },
+            RIGHT: {
+              shadow: {
+                type: "calcium_number"
+              }
+            }
+          }
         }
       ]
     },
@@ -30973,19 +31016,83 @@ var toolbox = {
       contents: [
         {
           kind: "block",
-          type: "pseudo_array"
+          type: "pseudo_array",
+          inputs: {
+            REF: {
+              shadow: {
+                type: "calcium_variable",
+                fields: {
+                  NAME: "Hairetsu"
+                }
+              }
+            }
+          }
         },
         {
           kind: "block",
-          type: "pseudo_array_slice"
+          type: "pseudo_array_slice",
+          inputs: {
+            REF: {
+              shadow: {
+                type: "calcium_variable",
+                fields: {
+                  NAME: "Hairetsu"
+                }
+              }
+            }
+          }
         },
         {
           kind: "block",
-          type: "pseudo_assign_array"
+          type: "pseudo_assign_array",
+          inputs: {
+            REF: {
+              shadow: {
+                type: "calcium_variable",
+                fields: {
+                  NAME: "Hairetsu"
+                }
+              }
+            },
+            ITEM0: {
+              block: {
+                type: "calcium_number",
+                fields: {
+                  NUM: 0
+                }
+              }
+            },
+            ITEM1: {
+              block: {
+                type: "calcium_number",
+                fields: {
+                  NUM: 1
+                }
+              }
+            },
+            ITEM2: {
+              block: {
+                type: "calcium_number",
+                fields: {
+                  NUM: 2
+                }
+              }
+            }
+          }
         },
         {
           kind: "block",
-          type: "pseudo_assign_zero"
+          type: "pseudo_assign_zero",
+          inputs: {
+            REF: {
+              shadow: {
+                type: "calcium_variable",
+                fields: {
+                  NAME: "Hairetsu"
+                }
+              }
+            }
+          }
         }
       ]
     },
@@ -31003,7 +31110,29 @@ var toolbox = {
         },
         {
           kind: "block",
-          type: "pseudo_if"
+          type: "pseudo_if",
+          inputs: {
+            IF0: {
+              shadow: {
+                type: "pseudo_relational",
+                inputs: {
+                  LEFT: {
+                    shadow: {
+                      type: "calcium_variable",
+                      fields: {
+                        NAME: "i"
+                      }
+                    }
+                  },
+                  RIGHT: {
+                    shadow: {
+                      type: "calcium_number"
+                    }
+                  }
+                }
+              }
+            }
+          }
         }
       ]
     },
@@ -31013,15 +31142,111 @@ var toolbox = {
       contents: [
         {
           kind: "block",
-          type: "pseudo_for_increment"
+          type: "pseudo_for_increment",
+          inputs: {
+            VAR: {
+              shadow: {
+                type: "pseudo_variable",
+                fields: {
+                  NAME: "i"
+                }
+              }
+            },
+            START: {
+              shadow: {
+                type: "calcium_number",
+                fields: {
+                  NUM: 0
+                }
+              }
+            },
+            STOP: {
+              shadow: {
+                type: "calcium_number",
+                fields: {
+                  NUM: 9
+                }
+              }
+            },
+            STEP: {
+              shadow: {
+                type: "calcium_number",
+                fields: {
+                  NUM: 1
+                }
+              }
+            }
+          }
         },
         {
           kind: "block",
-          type: "pseudo_for_decrement"
+          type: "pseudo_for_decrement",
+          inputs: {
+            VAR: {
+              shadow: {
+                type: "pseudo_variable",
+                fields: {
+                  NAME: "i"
+                }
+              }
+            },
+            START: {
+              shadow: {
+                type: "calcium_number",
+                fields: {
+                  NUM: 9
+                }
+              }
+            },
+            STOP: {
+              shadow: {
+                type: "calcium_number",
+                fields: {
+                  NUM: 0
+                }
+              }
+            },
+            STEP: {
+              shadow: {
+                type: "calcium_number",
+                fields: {
+                  NUM: 1
+                }
+              }
+            }
+          }
         },
         {
           kind: "block",
-          type: "pseudo_while"
+          type: "pseudo_while",
+          inputs: {
+            CONDITION: {
+              shadow: {
+                type: "pseudo_relational",
+                fields: {
+                  OP: "<"
+                },
+                inputs: {
+                  LEFT: {
+                    shadow: {
+                      type: "calcium_variable",
+                      fields: {
+                        NAME: "i"
+                      }
+                    }
+                  },
+                  RIGHT: {
+                    shadow: {
+                      type: "calcium_number",
+                      fields: {
+                        NUM: 10
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
         }
       ]
     },
@@ -31031,11 +31256,31 @@ var toolbox = {
       contents: [
         {
           kind: "block",
-          type: "pseudo_len"
+          type: "pseudo_len",
+          inputs: {
+            ARRAY: {
+              shadow: {
+                type: "calcium_variable",
+                fields: {
+                  NAME: "Hairetsu"
+                }
+              }
+            }
+          }
         },
         {
           kind: "block",
-          type: "pseudo_int"
+          type: "pseudo_int",
+          inputs: {
+            INT: {
+              shadow: {
+                type: "pseudo_variable",
+                fields: {
+                  NAME: "Moji"
+                }
+              }
+            }
+          }
         },
         {
           kind: "block",
@@ -31049,11 +31294,31 @@ var toolbox = {
       contents: [
         {
           kind: "block",
-          type: "pseudo_input_int"
+          type: "pseudo_input_int",
+          inputs: {
+            REF: {
+              shadow: {
+                type: "calcium_variable",
+                fields: {
+                  NAME: "Kazu"
+                }
+              }
+            }
+          }
         },
         {
           kind: "block",
-          type: "pseudo_input_str"
+          type: "pseudo_input_str",
+          inputs: {
+            REF: {
+              shadow: {
+                type: "calcium_variable",
+                fields: {
+                  NAME: "Moji"
+                }
+              }
+            }
+          }
         }
       ]
     }
@@ -32775,13 +33040,13 @@ var CALCIUM_NUMBER_NAME = "calcium_number";
 var calciumNumberBlock = {
   [CALCIUM_NUMBER_NAME]: {
     init() {
-      this.appendDummyInput().appendField(new FieldTextInput("0", function(newValue) {
+      this.appendDummyInput().appendField(" ").appendField(new FieldTextInput("0", function(newValue) {
         try {
           return parseNumber(newValue);
         } catch {
           return null;
         }
-      }), "NUM");
+      }), "NUM").appendField(" ");
       this.setInputsInline(true);
       this.setOutput(true, "Number");
       this.setColour(120);
@@ -33158,17 +33423,14 @@ var pythonCategories = [
       },
       {
         kind: "block",
-        type: "calcium_str",
-        fields: {
-          STR: "Hello, World."
-        }
-      },
-      {
-        kind: "block",
         type: "calcium_number",
         fields: {
           NUM: "0"
         }
+      },
+      {
+        kind: "block",
+        type: "calcium_str"
       },
       {
         kind: "block",
@@ -33190,6 +33452,9 @@ var pythonCategories = [
               }
             }
           }
+        },
+        fields: {
+          ATTR: "name"
         }
       },
       {
@@ -33215,14 +33480,6 @@ var pythonCategories = [
               type: "calcium_variable",
               fields: {
                 NAME: "my_list"
-              }
-            }
-          },
-          SUB: {
-            shadow: {
-              type: "calcium_number",
-              fields: {
-                NUM: "0"
               }
             }
           }
@@ -33313,25 +33570,7 @@ var pythonCategories = [
       },
       {
         kind: "block",
-        type: "calcium_slice",
-        inputs: {
-          START: {
-            shadow: {
-              type: "calcium_number",
-              fields: {
-                NUM: "0"
-              }
-            }
-          },
-          STOP: {
-            shadow: {
-              type: "calcium_number",
-              fields: {
-                NUM: "10"
-              }
-            }
-          }
-        }
+        type: "calcium_slice"
       },
       {
         kind: "block",
@@ -33428,7 +33667,14 @@ var pythonCategories = [
       },
       {
         kind: "block",
-        type: "calcium_expr_stmt"
+        type: "calcium_expr_stmt",
+        inputs: {
+          CALL: {
+            shadow: {
+              type: "calcium_call"
+            }
+          }
+        }
       },
       {
         kind: "block",
