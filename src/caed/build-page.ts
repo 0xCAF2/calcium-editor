@@ -50,8 +50,4 @@ export async function buildPage() {
       autosaveTimer = undefined
     }, 2000)
   })
-
-  window.onbeforeunload = (e) => {
-    e.preventDefault()
-  }
 }
