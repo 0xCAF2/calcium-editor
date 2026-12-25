@@ -157,3 +157,6 @@
   background-color: lightgray;
   cursor: default;
 }
+.blocklyToolboxCategory {
+  height: 32px;
+}

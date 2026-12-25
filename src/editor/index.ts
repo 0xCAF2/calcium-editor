@@ -96,7 +96,7 @@ export const buildEditor = ({
     theme: options?.theme ?? DarkTheme,
     toolbox: options?.toolbox,
     zoom: options?.zoom ?? {
-      startScale: 0.7,
+      startScale: 0.8,
     },
   })
   const onresize = function () {

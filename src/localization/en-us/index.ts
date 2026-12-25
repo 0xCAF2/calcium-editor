@@ -45,6 +45,10 @@ export const toolbox: Blockly.utils.toolbox.ToolboxDefinition = {
         },
         {
           kind: "block",
+          type: "calcium_arithmetic",
+        },
+        {
+          kind: "block",
           type: "calcium_assignment",
         },
         {
@@ -75,10 +79,6 @@ export const toolbox: Blockly.utils.toolbox.ToolboxDefinition = {
       kind: "category",
       name: "Logic",
       contents: [
-        {
-          kind: "block",
-          type: "calcium_arithmetic",
-        },
         {
           kind: "block",
           type: "calcium_relational",

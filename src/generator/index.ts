@@ -1,4 +1,3 @@
-export { calciumGenerator } from "./calcium"
 import "./calcium/arithmetic"
 import "./calcium/assignment"
 import "./calcium/attribute"
@@ -28,3 +27,5 @@ import "./calcium/str"
 import "./calcium/subscript"
 import "./calcium/variable"
 import "./calcium/while"
+
+export { calciumGenerator } from "./calcium"

@@ -1,7 +1,7 @@
+import { loadPyodide } from "https://cdn.jsdelivr.net/pyodide/v314.0.8/full/pyodide.mjs"
+
 const RESULT_EXECUTED = 1
 const RESULT_PAUSED = 4
-
-importScripts("https://cdn.jsdelivr.net/pyodide/v0.29.4/full/pyodide.js")
 
 let pyodide
 
