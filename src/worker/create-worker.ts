@@ -8,7 +8,7 @@ import * as runButton from "../ui/state/run-button-state"
 export function createWorker(): Worker {
   const blob = new Blob([workerCode], { type: "text/javascript" })
   const workerUrl = URL.createObjectURL(blob)
-  const worker = new Worker(workerUrl)
+  const worker = new Worker(workerUrl, { type: "module" })
   URL.revokeObjectURL(workerUrl)
   worker.onmessage = (event) => {
     const message = event.data
@@ -25,10 +25,10 @@ export function createWorker(): Worker {
   return worker
 }
 
-const workerCode = `const RESULT_EXECUTED = 1
-const RESULT_PAUSED = 4
+const workerCode = `import { loadPyodide } from "https://cdn.jsdelivr.net/pyodide/v314.0.8/full/pyodide.mjs"
 
-importScripts("https://cdn.jsdelivr.net/pyodide/v0.29.4/full/pyodide.js")
+const RESULT_EXECUTED = 1
+const RESULT_PAUSED = 4
 
 let pyodide
 
