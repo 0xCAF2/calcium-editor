@@ -32,7 +32,7 @@
   text-align: center;
   color: #fff;
   border-radius: 8px;
-  align-content:  center;
+  align-content: center;
   height: 36px;
   padding-left: 16px;
   padding-right: 16px;
@@ -54,7 +54,7 @@
   color: #fff;
   background-color: pink;
   border-radius: 16px;
-  align-content:  center;
+  align-content: center;
   width: 32px;
   height: 32px;
   font-weight: bold;
@@ -78,7 +78,7 @@
   color: #fff;
   background-color: #ffa07a;
   border-radius: 8px;
-  align-content:  center;
+  align-content: center;
   width: 40px;
   height: 40px;
   margin-top: 4px;
@@ -92,7 +92,7 @@
   color: #000;
   border: 1px solid #000;
   border-radius: 8px;
-  align-content:  center;
+  align-content: center;
   width: 40px;
   height: 40px;
   margin: 16px;
@@ -126,7 +126,7 @@
   color: #000;
   background-color: orange;
   border-radius: 8px;
-  align-content:  center;
+  align-content: center;
   height: 36px;
   margin-top: 6px;
   padding-left: 16px;
@@ -163,7 +163,7 @@
   text-align: center;
   color: #fff;
   border-radius: 8px;
-  align-content:  center;
+  align-content: center;
   height: 32px;
   padding-left: 16px;
   padding-right: 16px;
@@ -177,4 +177,8 @@
 .runtime-input-button-disabled {
   cursor: default;
   background-color: #d3d3d3;
+}
+
+.blocklyToolboxCategory {
+  height: 32px;
 }
