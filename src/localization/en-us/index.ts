@@ -42,14 +42,50 @@ export const toolbox: Blockly.utils.toolbox.ToolboxDefinition = {
         {
           kind: "block",
           type: "calcium_str",
+          fields: {
+            STR: "Hello, World.",
+          },
         },
         {
           kind: "block",
           type: "calcium_arithmetic",
+          inputs: {
+            LEFT: {
+              shadow: {
+                type: "calcium_variable",
+                fields: {
+                  NAME: "i",
+                },
+              },
+            },
+            RIGHT: {
+              shadow: {
+                type: "calcium_number",
+                fields: {
+                  NUM: 1,
+                },
+              },
+            },
+          },
         },
         {
           kind: "block",
           type: "calcium_assignment",
+          inputs: {
+            REF: {
+              shadow: {
+                type: "calcium_variable",
+                fields: {
+                  NAME: "i",
+                },
+              },
+            },
+            VALUE: {
+              shadow: {
+                type: "calcium_number",
+              },
+            },
+          },
         },
         {
           kind: "block",
@@ -68,10 +104,79 @@ export const toolbox: Blockly.utils.toolbox.ToolboxDefinition = {
         {
           kind: "block",
           type: "calcium_subscript",
+          inputs: {
+            REF: {
+              shadow: {
+                type: "calcium_variable",
+                fields: {
+                  NAME: "my_list",
+                },
+              },
+            },
+          },
         },
         {
           kind: "block",
           type: "calcium_slice",
+        },
+        {
+          kind: "block",
+          type: "calcium_call",
+          extraState: {
+            countOfArguments: 1,
+          },
+          inputs: {
+            REF: {
+              shadow: {
+                type: "calcium_variable",
+                fields: {
+                  NAME: "len",
+                },
+              },
+            },
+            ARG0: {
+              block: {
+                type: "calcium_variable",
+                fields: {
+                  NAME: "my_list",
+                },
+              },
+            },
+          },
+        },
+        {
+          kind: "block",
+          type: "calcium_expr_stmt",
+          inputs: {
+            CALL: {
+              shadow: {
+                type: "calcium_call",
+                extraState: {
+                  countOfArguments: 1,
+                },
+                inputs: {
+                  REF: {
+                    shadow: {
+                      type: "calcium_attribute",
+                      inputs: {
+                        REF: {
+                          shadow: {
+                            type: "calcium_variable",
+                            fields: {
+                              NAME: "my_list",
+                            },
+                          },
+                        },
+                      },
+                      fields: {
+                        ATTR: "append",
+                      },
+                    },
+                  },
+                },
+              },
+            },
+          },
         },
       ],
     },
@@ -82,6 +187,24 @@ export const toolbox: Blockly.utils.toolbox.ToolboxDefinition = {
         {
           kind: "block",
           type: "calcium_relational",
+          inputs: {
+            LEFT: {
+              shadow: {
+                type: "calcium_variable",
+                fields: {
+                  NAME: "i",
+                },
+              },
+            },
+            RIGHT: {
+              shadow: {
+                type: "calcium_number",
+                fields: {
+                  NUM: 0,
+                },
+              },
+            },
+          },
         },
         {
           kind: "block",
@@ -94,6 +217,31 @@ export const toolbox: Blockly.utils.toolbox.ToolboxDefinition = {
         {
           kind: "block",
           type: "calcium_if",
+          inputs: {
+            IF0: {
+              shadow: {
+                type: "calcium_relational",
+                inputs: {
+                  LEFT: {
+                    shadow: {
+                      type: "calcium_variable",
+                      fields: {
+                        NAME: "i",
+                      },
+                    },
+                  },
+                  RIGHT: {
+                    shadow: {
+                      type: "calcium_number",
+                      fields: {
+                        NUM: 0,
+                      },
+                    },
+                  },
+                },
+              },
+            },
+          },
         },
       ],
     },
@@ -104,10 +252,74 @@ export const toolbox: Blockly.utils.toolbox.ToolboxDefinition = {
         {
           kind: "block",
           type: "calcium_for",
+          inputs: {
+            VARS: {
+              shadow: {
+                type: "calcium_variable",
+                fields: {
+                  NAME: "i",
+                },
+              },
+            },
+            ITER: {
+              shadow: {
+                type: "calcium_call",
+                extraState: {
+                  countOfArguments: 1,
+                },
+                inputs: {
+                  REF: {
+                    shadow: {
+                      type: "calcium_variable",
+                      fields: {
+                        NAME: "range",
+                      },
+                    },
+                  },
+                  ARG0: {
+                    shadow: {
+                      type: "calcium_number",
+                      fields: {
+                        NUM: 10,
+                      },
+                    },
+                  },
+                },
+              },
+            },
+          },
         },
         {
           kind: "block",
           type: "calcium_while",
+          inputs: {
+            CONDITION: {
+              shadow: {
+                type: "calcium_relational",
+                fields: {
+                  OP: "<",
+                },
+                inputs: {
+                  LEFT: {
+                    shadow: {
+                      type: "calcium_variable",
+                      fields: {
+                        NAME: "i",
+                      },
+                    },
+                  },
+                  RIGHT: {
+                    shadow: {
+                      type: "calcium_number",
+                      fields: {
+                        NUM: 10,
+                      },
+                    },
+                  },
+                },
+              },
+            },
+          },
         },
         {
           kind: "block",
@@ -122,10 +334,37 @@ export const toolbox: Blockly.utils.toolbox.ToolboxDefinition = {
         {
           kind: "block",
           type: "calcium_call",
+          inputs: {
+            REF: {
+              shadow: {
+                type: "calcium_variable",
+                fields: {
+                  NAME: "f",
+                },
+              },
+            },
+          },
         },
         {
           kind: "block",
           type: "calcium_expr_stmt",
+          inputs: {
+            CALL: {
+              shadow: {
+                type: "calcium_call",
+                inputs: {
+                  REF: {
+                    shadow: {
+                      type: "calcium_variable",
+                      fields: {
+                        NAME: "f",
+                      },
+                    },
+                  },
+                },
+              },
+            },
+          },
         },
         {
           kind: "block",

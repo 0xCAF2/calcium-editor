@@ -9,16 +9,19 @@ const CALCIUM_NUMBER_NAME = "calcium_number"
 const calciumNumberBlock: { [key: string]: BlockDefinition } = {
   [CALCIUM_NUMBER_NAME]: {
     init() {
-      this.appendDummyInput().appendField(
-        new Blockly.FieldTextInput("0", function (newValue) {
-          try {
-            return parseNumber(newValue)
-          } catch {
-            return null
-          }
-        }),
-        "NUM"
-      )
+      this.appendDummyInput()
+        .appendField(" ")
+        .appendField(
+          new Blockly.FieldTextInput("0", function (newValue) {
+            try {
+              return parseNumber(newValue)
+            } catch {
+              return null
+            }
+          }),
+          "NUM",
+        )
+        .appendField(" ")
       this.setInputsInline(true)
       this.setOutput(true, "Number")
       this.setColour(120)

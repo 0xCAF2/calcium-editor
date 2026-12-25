@@ -15,17 +15,14 @@ export const pythonCategories: Blockly.utils.toolbox.ToolboxItemInfo[] = [
       },
       {
         kind: "block",
-        type: "calcium_str",
-        fields: {
-          STR: "Hello, World.",
-        },
-      },
-      {
-        kind: "block",
         type: "calcium_number",
         fields: {
           NUM: "0",
         },
+      },
+      {
+        kind: "block",
+        type: "calcium_str",
       },
       {
         kind: "block",
@@ -47,6 +44,9 @@ export const pythonCategories: Blockly.utils.toolbox.ToolboxItemInfo[] = [
               },
             },
           },
+        },
+        fields: {
+          ATTR: "name",
         },
       },
       {
@@ -72,14 +72,6 @@ export const pythonCategories: Blockly.utils.toolbox.ToolboxItemInfo[] = [
               type: "calcium_variable",
               fields: {
                 NAME: "my_list",
-              },
-            },
-          },
-          SUB: {
-            shadow: {
-              type: "calcium_number",
-              fields: {
-                NUM: "0",
               },
             },
           },
@@ -171,24 +163,6 @@ export const pythonCategories: Blockly.utils.toolbox.ToolboxItemInfo[] = [
       {
         kind: "block",
         type: "calcium_slice",
-        inputs: {
-          START: {
-            shadow: {
-              type: "calcium_number",
-              fields: {
-                NUM: "0",
-              },
-            },
-          },
-          STOP: {
-            shadow: {
-              type: "calcium_number",
-              fields: {
-                NUM: "10",
-              },
-            },
-          },
-        },
       },
       {
         kind: "block",
@@ -286,6 +260,13 @@ export const pythonCategories: Blockly.utils.toolbox.ToolboxItemInfo[] = [
       {
         kind: "block",
         type: "calcium_expr_stmt",
+        inputs: {
+          CALL: {
+            shadow: {
+              type: "calcium_call",
+            },
+          },
+        },
       },
       {
         kind: "block",
