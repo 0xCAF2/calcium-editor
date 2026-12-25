@@ -11,7 +11,7 @@ Blockly.common.defineBlocks({
   [PSEUDO_NUMBER_NAME]: {
     init() {
       const dummyInput = this.appendDummyInput()
-      dummyInput.appendField("数値 ")
+      dummyInput.appendField("数 ")
       dummyInput.appendField(
         new Blockly.FieldTextInput("0", function (newValue) {
           try {
@@ -21,7 +21,7 @@ Blockly.common.defineBlocks({
             return null
           }
         }),
-        "NUM"
+        "NUM",
       )
       this.setInputsInline(true)
       this.setOutput(true, "Number")
