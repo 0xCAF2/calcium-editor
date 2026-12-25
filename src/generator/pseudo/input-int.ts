@@ -11,7 +11,7 @@ calciumGenerator.forBlock["pseudo_input_int"] = (block) => {
     [],
     "=",
     ref,
-    ["call", ["var", "int"], [["call", ["var", "input"], [""]]]],
+    ["call", ["var", "int"], [["call", ["var", "input"], []]]],
   ]
   return JSON.stringify(code) + ","
 }

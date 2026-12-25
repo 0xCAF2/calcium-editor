@@ -44,10 +44,25 @@ export const toolbox: Blockly.utils.toolbox.ToolboxDefinition = {
         {
           kind: "block",
           type: "pseudo_str",
+          fields: {
+            STR: "こんにちは",
+          },
         },
         {
           kind: "block",
           type: "pseudo_assignment",
+          inputs: {
+            REF: {
+              shadow: {
+                type: "pseudo_variable",
+              },
+            },
+            VALUE: {
+              shadow: {
+                type: "calcium_number",
+              },
+            },
+          },
         },
         {
           kind: "block",
@@ -62,10 +77,37 @@ export const toolbox: Blockly.utils.toolbox.ToolboxDefinition = {
         {
           kind: "block",
           type: "pseudo_arithmetic",
+          inputs: {
+            LEFT: {
+              shadow: {
+                type: "pseudo_variable",
+              },
+            },
+            RIGHT: {
+              shadow: {
+                type: "calcium_number",
+                fields: {
+                  NUM: 1,
+                },
+              },
+            },
+          },
         },
         {
           kind: "block",
           type: "pseudo_relational",
+          inputs: {
+            LEFT: {
+              shadow: {
+                type: "pseudo_variable",
+              },
+            },
+            RIGHT: {
+              shadow: {
+                type: "calcium_number",
+              },
+            },
+          },
         },
       ],
     },
@@ -76,18 +118,82 @@ export const toolbox: Blockly.utils.toolbox.ToolboxDefinition = {
         {
           kind: "block",
           type: "pseudo_array",
+          inputs: {
+            REF: {
+              shadow: {
+                type: "calcium_variable",
+                fields: {
+                  NAME: "Hairetsu",
+                },
+              },
+            },
+          },
         },
         {
           kind: "block",
           type: "pseudo_array_slice",
+          inputs: {
+            REF: {
+              shadow: {
+                type: "calcium_variable",
+                fields: {
+                  NAME: "Hairetsu",
+                },
+              },
+            },
+          },
         },
         {
           kind: "block",
           type: "pseudo_assign_array",
+          inputs: {
+            REF: {
+              shadow: {
+                type: "calcium_variable",
+                fields: {
+                  NAME: "Hairetsu",
+                },
+              },
+            },
+            ITEM0: {
+              block: {
+                type: "calcium_number",
+                fields: {
+                  NUM: 0,
+                },
+              },
+            },
+            ITEM1: {
+              block: {
+                type: "calcium_number",
+                fields: {
+                  NUM: 1,
+                },
+              },
+            },
+            ITEM2: {
+              block: {
+                type: "calcium_number",
+                fields: {
+                  NUM: 2,
+                },
+              },
+            },
+          },
         },
         {
           kind: "block",
           type: "pseudo_assign_zero",
+          inputs: {
+            REF: {
+              shadow: {
+                type: "calcium_variable",
+                fields: {
+                  NAME: "Hairetsu",
+                },
+              },
+            },
+          },
         },
       ],
     },
@@ -106,6 +212,28 @@ export const toolbox: Blockly.utils.toolbox.ToolboxDefinition = {
         {
           kind: "block",
           type: "pseudo_if",
+          inputs: {
+            IF0: {
+              shadow: {
+                type: "pseudo_relational",
+                inputs: {
+                  LEFT: {
+                    shadow: {
+                      type: "calcium_variable",
+                      fields: {
+                        NAME: "i",
+                      },
+                    },
+                  },
+                  RIGHT: {
+                    shadow: {
+                      type: "calcium_number",
+                    },
+                  },
+                },
+              },
+            },
+          },
         },
       ],
     },
@@ -116,14 +244,110 @@ export const toolbox: Blockly.utils.toolbox.ToolboxDefinition = {
         {
           kind: "block",
           type: "pseudo_for_increment",
+          inputs: {
+            VAR: {
+              shadow: {
+                type: "pseudo_variable",
+                fields: {
+                  NAME: "i",
+                },
+              },
+            },
+            START: {
+              shadow: {
+                type: "calcium_number",
+                fields: {
+                  NUM: 0,
+                },
+              },
+            },
+            STOP: {
+              shadow: {
+                type: "calcium_number",
+                fields: {
+                  NUM: 9,
+                },
+              },
+            },
+            STEP: {
+              shadow: {
+                type: "calcium_number",
+                fields: {
+                  NUM: 1,
+                },
+              },
+            },
+          },
         },
         {
           kind: "block",
           type: "pseudo_for_decrement",
+          inputs: {
+            VAR: {
+              shadow: {
+                type: "pseudo_variable",
+                fields: {
+                  NAME: "i",
+                },
+              },
+            },
+            START: {
+              shadow: {
+                type: "calcium_number",
+                fields: {
+                  NUM: 9,
+                },
+              },
+            },
+            STOP: {
+              shadow: {
+                type: "calcium_number",
+                fields: {
+                  NUM: 0,
+                },
+              },
+            },
+            STEP: {
+              shadow: {
+                type: "calcium_number",
+                fields: {
+                  NUM: 1,
+                },
+              },
+            },
+          },
         },
         {
           kind: "block",
           type: "pseudo_while",
+          inputs: {
+            CONDITION: {
+              shadow: {
+                type: "pseudo_relational",
+                fields: {
+                  OP: "<",
+                },
+                inputs: {
+                  LEFT: {
+                    shadow: {
+                      type: "calcium_variable",
+                      fields: {
+                        NAME: "i",
+                      },
+                    },
+                  },
+                  RIGHT: {
+                    shadow: {
+                      type: "calcium_number",
+                      fields: {
+                        NUM: 10,
+                      },
+                    },
+                  },
+                },
+              },
+            },
+          },
         },
       ],
     },
@@ -134,10 +358,30 @@ export const toolbox: Blockly.utils.toolbox.ToolboxDefinition = {
         {
           kind: "block",
           type: "pseudo_len",
+          inputs: {
+            ARRAY: {
+              shadow: {
+                type: "calcium_variable",
+                fields: {
+                  NAME: "Hairetsu",
+                },
+              },
+            },
+          },
         },
         {
           kind: "block",
           type: "pseudo_int",
+          inputs: {
+            INT: {
+              shadow: {
+                type: "pseudo_variable",
+                fields: {
+                  NAME: "Moji",
+                },
+              },
+            },
+          },
         },
         {
           kind: "block",
@@ -152,10 +396,30 @@ export const toolbox: Blockly.utils.toolbox.ToolboxDefinition = {
         {
           kind: "block",
           type: "pseudo_input_int",
+          inputs: {
+            REF: {
+              shadow: {
+                type: "calcium_variable",
+                fields: {
+                  NAME: "Kazu",
+                },
+              },
+            },
+          },
         },
         {
           kind: "block",
           type: "pseudo_input_str",
+          inputs: {
+            REF: {
+              shadow: {
+                type: "calcium_variable",
+                fields: {
+                  NAME: "Moji",
+                },
+              },
+            },
+          },
         },
       ],
     },

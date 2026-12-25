@@ -73,13 +73,13 @@ Blockly.Extensions.registerMutator(
     },
     decompose: function (workspace: Blockly.Workspace) {
       const containerBlock = workspace.newBlock(
-        PSEUDO_ASSIGN_ARRAY_CONTAINER_NAME
+        PSEUDO_ASSIGN_ARRAY_CONTAINER_NAME,
       ) as Blockly.BlockSvg
       containerBlock.initSvg()
       let connection = containerBlock.getInput("ITEMS")?.connection
       for (let i = 0; i < this.itemCount_; i++) {
         const itemBlock = workspace.newBlock(
-          PSEUDO_ASSIGN_ARRAY_ITEM_NAME
+          PSEUDO_ASSIGN_ARRAY_ITEM_NAME,
         ) as Blockly.BlockSvg
         itemBlock.initSvg()
         connection?.connect(itemBlock.previousConnection)
@@ -128,7 +128,7 @@ Blockly.Extensions.registerMutator(
     },
   },
   undefined,
-  [PSEUDO_ASSIGN_ARRAY_ITEM_NAME]
+  [PSEUDO_ASSIGN_ARRAY_ITEM_NAME],
 )
 
 const pseudoAssignArray: { [key: string]: BlockDefinition } = {
@@ -152,7 +152,7 @@ const pseudoAssignArray: { [key: string]: BlockDefinition } = {
         helpUrl: "",
         mutator: PSEUDO_ASSIGN_ARRAY_MUTATOR,
       })
-      this.itemCount_ = 5
+      this.itemCount_ = 3
       this.updateShape_()
     },
   },

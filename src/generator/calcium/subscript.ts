@@ -8,7 +8,7 @@ calciumGenerator.forBlock["calcium_subscript"] = (block) => {
 
   let subCode = self.valueToCode(block, "SUB", 0) || '["num", "0"]'
   let sub = JSON.parse(trimParens(subCode))
-  if (sub instanceof Array && sub[0] === "slice") {
+  if (Array.isArray(sub) && sub[0] === "slice") {
     const start = sub[1]
     const end = sub[2]
     const code = JSON.stringify(["sub", ref, start, end])
