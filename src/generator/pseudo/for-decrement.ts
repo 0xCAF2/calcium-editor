@@ -18,9 +18,10 @@ calciumGenerator.forBlock["pseudo_for_decrement"] = (block) => {
   let stop = JSON.parse(trimParens(stopStr))
   stop = ["-", stop, ["num", "1"]]
 
-  let stepStr = self.valueToCode(block, "STEP", 0) || '["-_", ["num", "1"]]'
+  let stepStr = self.valueToCode(block, "STEP", 0) || '["num", "1"]'
   let step: any[]
   step = JSON.parse(trimParens(stepStr))
+  step = ["-_", step]
 
   self.shiftIndent(1)
   const stmts =
