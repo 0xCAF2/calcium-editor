@@ -1,6 +1,7 @@
 import { defineConfig } from "vite-plus";
 
 export default defineConfig({
+  base: "/caed/",
   staged: {
     "*": "vp check --fix",
   },

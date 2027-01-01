@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "bun run dev/index.ts",
-    "build": "bun run clean && bun build public/en/index.html --root public --outdir ./docs && bun build public/ja/index.html --root public --outdir ./docs && bun build public/index.html --root public --outdir ./docs",
+    "build": "bun build public/en/index.html --root public --outdir dist && bun build public/ja/index.html --root public --outdir dist && bun build public/index.html --root public --outdir dist",
     "doc:dev": "bunx vitepress dev doc",
     "doc:build": "bunx vitepress build doc",
     "prepare": "vp config"
