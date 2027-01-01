@@ -1,5 +1,5 @@
-import { calciumGenerator } from '.'
+import { calciumGenerator } from ".";
 
-calciumGenerator.forBlock['calcium_dict'] = () => {
-  return ['["dict", []]', 0]
-}
+calciumGenerator.forBlock["calcium_dict"] = () => {
+  return ['["dict", []]', 0];
+};

@@ -1,102 +1,96 @@
-import * as Blockly from "blockly"
+import * as Blockly from "blockly";
 // @ts-ignore
-import { BlockDefinition } from "blockly/core/blocks"
-import { allTypesForCheck } from "../type-check/all-types"
-import { messageManager, tooltipManager } from "../../constant-manager"
+import { BlockDefinition } from "blockly/core/blocks";
+import { allTypesForCheck } from "../type-check/all-types";
+import { messageManager, tooltipManager } from "../../constant-manager";
 
-const CALCIUM_PRINT_NAME = "calcium_print"
-const CALCIUM_PRINT_ARG_NAME = "calcium_print_arg"
-const CALCIUM_PRINT_MUTATOR_NAME = "calcium_print_mutator"
-const calciumPrintArgsContainerName = "calcium_print_args_container"
+const CALCIUM_PRINT_NAME = "calcium_print";
+const CALCIUM_PRINT_ARG_NAME = "calcium_print_arg";
+const CALCIUM_PRINT_MUTATOR_NAME = "calcium_print_mutator";
+const calciumPrintArgsContainerName = "calcium_print_args_container";
 
 const calciumPrintMutatorMixin: any = {
   compose(containerBlock: Blockly.Block) {
-    let itemBlock: any = containerBlock.getInputTargetBlock("ARGS")
-    const connections: any[] = []
+    let itemBlock: any = containerBlock.getInputTargetBlock("ARGS");
+    const connections: any[] = [];
     while (itemBlock) {
-      connections.push(itemBlock.valueConnection_)
-      itemBlock =
-        itemBlock.nextConnection && itemBlock.nextConnection.targetBlock()
+      connections.push(itemBlock.valueConnection_);
+      itemBlock = itemBlock.nextConnection && itemBlock.nextConnection.targetBlock();
     }
     for (let i = 0; i < this.countOfArguments; ++i) {
-      const connection = this.getInput("ARG" + i).connection.targetConnection
+      const connection = this.getInput("ARG" + i).connection.targetConnection;
       if (connection && connections.indexOf(connection) === -1) {
-        connection.disconnect()
+        connection.disconnect();
       }
     }
-    this.countOfArguments = connections.length
-    this.updateShape()
+    this.countOfArguments = connections.length;
+    this.updateShape();
     for (let i = 0; i < this.countOfArguments; ++i) {
-      connections[i]?.reconnect(this, "ARG" + i)
+      connections[i]?.reconnect(this, "ARG" + i);
     }
   },
   decompose(workspace: Blockly.Workspace): Blockly.Block {
-    const containerBlock = workspace.newBlock(
-      calciumPrintArgsContainerName,
-    ) as Blockly.BlockSvg
-    containerBlock.initSvg()
-    let connection = containerBlock.getInput("ARGS")?.connection
+    const containerBlock = workspace.newBlock(calciumPrintArgsContainerName) as Blockly.BlockSvg;
+    containerBlock.initSvg();
+    let connection = containerBlock.getInput("ARGS")?.connection;
     for (let i = 0; i < this.countOfArguments; ++i) {
-      const itemBlock = workspace.newBlock(
-        CALCIUM_PRINT_ARG_NAME,
-      ) as Blockly.BlockSvg
-      itemBlock.initSvg()
+      const itemBlock = workspace.newBlock(CALCIUM_PRINT_ARG_NAME) as Blockly.BlockSvg;
+      itemBlock.initSvg();
       if (connection && itemBlock.previousConnection) {
-        connection.connect(itemBlock.previousConnection)
+        connection.connect(itemBlock.previousConnection);
       }
-      connection = itemBlock.nextConnection
+      connection = itemBlock.nextConnection;
     }
-    return containerBlock
+    return containerBlock;
   },
   saveExtraState() {
     return {
       countOfArguments: this.countOfArguments,
-    }
+    };
   },
   loadExtraState(state: any) {
-    this.countOfArguments = state.countOfArguments
-    this.updateShape()
+    this.countOfArguments = state.countOfArguments;
+    this.updateShape();
   },
   updateShape() {
     if (this.getInput(")")) {
-      this.removeInput(")")
+      this.removeInput(")");
     }
-    let i = 0
+    let i = 0;
     for (; i < this.countOfArguments; ++i) {
       if (!this.getInput("ARG" + i)) {
-        const input = this.appendValueInput("ARG" + i)
-        input.init()
-        input.setCheck([...allTypesForCheck, "calcium_kwarg"])
+        const input = this.appendValueInput("ARG" + i);
+        input.init();
+        input.setCheck([...allTypesForCheck, "calcium_kwarg"]);
         if (i !== 0) {
-          input.appendField(",")
+          input.appendField(",");
         }
       }
     }
-    this.appendDummyInput(")").appendField(")")
+    this.appendDummyInput(")").appendField(")");
     while (this.getInput("ARG" + i)) {
-      this.removeInput("ARG" + i)
-      ++i
+      this.removeInput("ARG" + i);
+      ++i;
     }
   },
   saveConnections(containerBlock: Blockly.Block) {
-    let itemBlock: any = containerBlock.getInputTargetBlock("ARGS")
-    let i = 0
+    let itemBlock: any = containerBlock.getInputTargetBlock("ARGS");
+    let i = 0;
     while (itemBlock) {
-      const input = this.getInput("ARG" + i)
-      itemBlock.valueConnection_ = input && input.connection.targetConnection
-      ++i
-      itemBlock =
-        itemBlock.nextConnection && itemBlock.nextConnection.targetBlock()
+      const input = this.getInput("ARG" + i);
+      itemBlock.valueConnection_ = input && input.connection.targetConnection;
+      ++i;
+      itemBlock = itemBlock.nextConnection && itemBlock.nextConnection.targetBlock();
     }
   },
-}
+};
 
 Blockly.Extensions.registerMutator(
   CALCIUM_PRINT_MUTATOR_NAME,
   calciumPrintMutatorMixin,
   undefined,
   [CALCIUM_PRINT_ARG_NAME],
-)
+);
 
 const calciumPrintArgBlocks: BlockDefinition[] = [
   {
@@ -122,9 +116,9 @@ const calciumPrintArgBlocks: BlockDefinition[] = [
     tooltip: "",
     helpUrl: "",
   },
-]
+];
 
-Blockly.defineBlocksWithJsonArray(calciumPrintArgBlocks)
+Blockly.defineBlocksWithJsonArray(calciumPrintArgBlocks);
 
 const calciumPrintBlock: { [key: string]: BlockDefinition } = {
   [CALCIUM_PRINT_NAME]: {
@@ -139,11 +133,11 @@ const calciumPrintBlock: { [key: string]: BlockDefinition } = {
         tooltip: tooltipManager.getValue("CALCIUM_PRINT_TOOLTIP"),
         helpUrl: "",
         mutator: CALCIUM_PRINT_MUTATOR_NAME,
-      })
-      this.countOfArguments = 1
-      this.updateShape()
+      });
+      this.countOfArguments = 1;
+      this.updateShape();
     },
   },
-}
+};
 
-Blockly.common.defineBlocks(calciumPrintBlock)
+Blockly.common.defineBlocks(calciumPrintBlock);

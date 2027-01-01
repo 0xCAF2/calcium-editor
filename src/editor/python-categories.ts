@@ -1,5 +1,5 @@
-import * as Blockly from "blockly"
-import "../block/calcium"
+import * as Blockly from "blockly";
+import "../block/calcium";
 
 export const pythonCategories: Blockly.utils.toolbox.ToolboxItemInfo[] = [
   {
@@ -369,4 +369,4 @@ export const pythonCategories: Blockly.utils.toolbox.ToolboxItemInfo[] = [
       },
     ],
   },
-]
+];

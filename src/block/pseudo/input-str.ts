@@ -1,9 +1,9 @@
-import * as Blockly from "blockly"
+import * as Blockly from "blockly";
 // @ts-ignore
-import { BlockDefinition } from "blockly/core/blocks"
-import { tooltipManager } from "../../constant-manager"
+import { BlockDefinition } from "blockly/core/blocks";
+import { tooltipManager } from "../../constant-manager";
 
-const PSEUDO_INPUT_STR_NAME = "pseudo_input_str"
+const PSEUDO_INPUT_STR_NAME = "pseudo_input_str";
 
 const pseudoInputStr: BlockDefinition = {
   type: PSEUDO_INPUT_STR_NAME,
@@ -21,6 +21,6 @@ const pseudoInputStr: BlockDefinition = {
   colour: 330,
   tooltip: tooltipManager.getValue("PSEUDO_INPUT_STR_TOOLTIP"),
   helpUrl: "",
-}
+};
 
-Blockly.defineBlocksWithJsonArray([pseudoInputStr])
+Blockly.defineBlocksWithJsonArray([pseudoInputStr]);

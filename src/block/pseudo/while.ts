@@ -1,9 +1,9 @@
-import * as Blockly from "blockly"
+import * as Blockly from "blockly";
 // @ts-ignore
-import { BlockDefinition } from "blockly/core/blocks"
-import { tooltipManager } from "../../constant-manager"
+import { BlockDefinition } from "blockly/core/blocks";
+import { tooltipManager } from "../../constant-manager";
 
-const PSEUDO_WHILE_NAME = "pseudo_while"
+const PSEUDO_WHILE_NAME = "pseudo_while";
 
 const pseudoWhile: BlockDefinition = {
   type: PSEUDO_WHILE_NAME,
@@ -35,6 +35,6 @@ const pseudoWhile: BlockDefinition = {
   colour: 330,
   tooltip: tooltipManager.getValue("PSEUDO_WHILE_TOOLTIP"),
   helpUrl: "",
-}
+};
 
-Blockly.defineBlocksWithJsonArray([pseudoWhile])
+Blockly.defineBlocksWithJsonArray([pseudoWhile]);

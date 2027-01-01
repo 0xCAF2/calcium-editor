@@ -1,9 +1,9 @@
-import * as Blockly from "blockly"
+import * as Blockly from "blockly";
 // @ts-ignore
-import { BlockDefinition } from "blockly/core/blocks"
-import { tooltipManager } from "../../constant-manager"
+import { BlockDefinition } from "blockly/core/blocks";
+import { tooltipManager } from "../../constant-manager";
 
-export const PSEUDO_RANDOM_NAME = "pseudo_random"
+export const PSEUDO_RANDOM_NAME = "pseudo_random";
 
 const pseudoRandom: BlockDefinition = {
   type: PSEUDO_RANDOM_NAME,
@@ -13,6 +13,6 @@ const pseudoRandom: BlockDefinition = {
   colour: 210,
   tooltip: tooltipManager.getValue("PSEUDO_RANDOM_TOOLTIP"),
   helpUrl: "",
-}
+};
 
-Blockly.defineBlocksWithJsonArray([pseudoRandom])
+Blockly.defineBlocksWithJsonArray([pseudoRandom]);

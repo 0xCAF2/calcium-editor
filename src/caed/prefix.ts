@@ -1,1 +1,1 @@
-export const LOCALSTORAGE_KEY_PREFIX = "caed-"
+export const LOCALSTORAGE_KEY_PREFIX = "caed-";

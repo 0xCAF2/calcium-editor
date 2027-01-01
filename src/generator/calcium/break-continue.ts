@@ -1,7 +1,7 @@
-import { calciumGenerator } from "."
+import { calciumGenerator } from ".";
 
-const self = calciumGenerator
+const self = calciumGenerator;
 
 calciumGenerator.forBlock["calcium_break_continue"] = (block) => {
-  return JSON.stringify([self.indent, [], block.getFieldValue("FLOW")]) + ","
-}
+  return JSON.stringify([self.indent, [], block.getFieldValue("FLOW")]) + ",";
+};

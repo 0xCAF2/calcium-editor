@@ -1,16 +1,16 @@
 class ConstantManager {
-  private values!: ConstantValues
+  private values!: ConstantValues;
   addValues(values: ConstantValues) {
-    this.values = { ...this.values, ...values }
+    this.values = { ...this.values, ...values };
   }
   getValue(key: string): string {
-    return this.values[key] ?? ''
+    return this.values[key] ?? "";
   }
 }
 
-export const messageManager = new ConstantManager()
-export const tooltipManager = new ConstantManager()
+export const messageManager = new ConstantManager();
+export const tooltipManager = new ConstantManager();
 
 export type ConstantValues = {
-  [key: string]: string
-}
+  [key: string]: string;
+};

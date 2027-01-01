@@ -1,18 +1,18 @@
-import * as Blockly from "blockly"
+import * as Blockly from "blockly";
 // @ts-ignore
-import { BlockDefinition } from "blockly/core/blocks"
-import { messageManager, tooltipManager } from "../../constant-manager"
+import { BlockDefinition } from "blockly/core/blocks";
+import { messageManager, tooltipManager } from "../../constant-manager";
 
-const CALCIUM_DEF_NAME = "calcium_def"
-const CALCIUM_DEF_MUTATOR_NAME = "calcium_def_mutator"
-const CALCIUM_DEF_PARAM_NAME = "calcium_def_param"
-const CALCIUM_DEF_PARAMS_CONTAINER_NAME = "calcium_def_params_container"
+const CALCIUM_DEF_NAME = "calcium_def";
+const CALCIUM_DEF_MUTATOR_NAME = "calcium_def_mutator";
+const CALCIUM_DEF_PARAM_NAME = "calcium_def_param";
+const CALCIUM_DEF_PARAMS_CONTAINER_NAME = "calcium_def_params_container";
 
-const CALCIUM_DEF_METHOD_NAME = "calcium_def_method"
-const CALCIUM_DEF_METHOD_MUTATOR_NAME = "calcium_def_method_mutator"
+const CALCIUM_DEF_METHOD_NAME = "calcium_def_method";
+const CALCIUM_DEF_METHOD_MUTATOR_NAME = "calcium_def_method_mutator";
 
 const calciumDefBlock: {
-  [key: string]: BlockDefinition
+  [key: string]: BlockDefinition;
 } = {
   [CALCIUM_DEF_NAME]: {
     init() {
@@ -44,79 +44,73 @@ const calciumDefBlock: {
         tooltip: tooltipManager.getValue("CALCIUM_DEF_TOOLTIP"),
         helpUrl: "",
         mutator: CALCIUM_DEF_MUTATOR_NAME,
-      })
-      this.countOfParameters = 0
-      this.updateShape()
+      });
+      this.countOfParameters = 0;
+      this.updateShape();
     },
   },
-}
+};
 
-Blockly.common.defineBlocks(calciumDefBlock)
+Blockly.common.defineBlocks(calciumDefBlock);
 
 const calciumDefMutatorMixin: any = {
   compose(containerBlock: Blockly.Block) {
-    let itemBlock: any = containerBlock.getInputTargetBlock("PARAMS")
-    const connections: any[] = []
-    this.parameters = []
+    let itemBlock: any = containerBlock.getInputTargetBlock("PARAMS");
+    const connections: any[] = [];
+    this.parameters = [];
     while (itemBlock) {
-      connections.push(itemBlock.valueConnection_)
-      this.parameters.push(itemBlock.getFieldValue("PARAM"))
-      itemBlock =
-        itemBlock.nextConnection && itemBlock.nextConnection.targetBlock()
+      connections.push(itemBlock.valueConnection_);
+      this.parameters.push(itemBlock.getFieldValue("PARAM"));
+      itemBlock = itemBlock.nextConnection && itemBlock.nextConnection.targetBlock();
     }
-    this.countOfParameters = connections.length
-    this.updateShape()
+    this.countOfParameters = connections.length;
+    this.updateShape();
   },
   decompose(workspace: Blockly.Workspace) {
     const containerBlock = workspace.newBlock(
-      CALCIUM_DEF_PARAMS_CONTAINER_NAME
-    ) as Blockly.BlockSvg
-    containerBlock.initSvg()
-    let connection: any = containerBlock.getInput("PARAMS")?.connection
+      CALCIUM_DEF_PARAMS_CONTAINER_NAME,
+    ) as Blockly.BlockSvg;
+    containerBlock.initSvg();
+    let connection: any = containerBlock.getInput("PARAMS")?.connection;
     for (let i = 0; i < this.countOfParameters; ++i) {
-      const itemBlock = workspace.newBlock(
-        CALCIUM_DEF_PARAM_NAME
-      ) as Blockly.BlockSvg
-      itemBlock.initSvg()
-      itemBlock.setFieldValue(this.parameters[i], "PARAM")
-      connection.connect(itemBlock.previousConnection)
-      connection = itemBlock.nextConnection
+      const itemBlock = workspace.newBlock(CALCIUM_DEF_PARAM_NAME) as Blockly.BlockSvg;
+      itemBlock.initSvg();
+      itemBlock.setFieldValue(this.parameters[i], "PARAM");
+      connection.connect(itemBlock.previousConnection);
+      connection = itemBlock.nextConnection;
     }
-    return containerBlock
+    return containerBlock;
   },
   saveExtraState() {
     return {
       countOfParameters: this.countOfParameters,
       parameters: this.parameters,
-    }
+    };
   },
   loadExtraState(state: any) {
-    this.countOfParameters = state.countOfParameters
-    this.parameters = state.parameters
-    this.updateShape()
+    this.countOfParameters = state.countOfParameters;
+    this.parameters = state.parameters;
+    this.updateShape();
   },
   updateShape() {
     if (this.parameters) {
-      let labelStr = ""
+      let labelStr = "";
       if (this.countOfParameters > 0) {
-        labelStr = this.parameters.join(", ")
+        labelStr = this.parameters.join(", ");
       }
-      Blockly.Events.disable()
+      Blockly.Events.disable();
       try {
-        this.setFieldValue(labelStr, "LABELS")
+        this.setFieldValue(labelStr, "LABELS");
       } finally {
-        Blockly.Events.enable()
+        Blockly.Events.enable();
       }
     }
   },
-}
+};
 
-Blockly.Extensions.registerMutator(
-  CALCIUM_DEF_MUTATOR_NAME,
-  calciumDefMutatorMixin,
-  undefined,
-  [CALCIUM_DEF_PARAM_NAME]
-)
+Blockly.Extensions.registerMutator(CALCIUM_DEF_MUTATOR_NAME, calciumDefMutatorMixin, undefined, [
+  CALCIUM_DEF_PARAM_NAME,
+]);
 
 const calciumDefParamBlocks: BlockDefinition[] = [
   {
@@ -149,9 +143,9 @@ const calciumDefParamBlocks: BlockDefinition[] = [
     tooltip: "",
     helpUrl: "",
   },
-]
+];
 
-Blockly.defineBlocksWithJsonArray(calciumDefParamBlocks)
+Blockly.defineBlocksWithJsonArray(calciumDefParamBlocks);
 
 const calciumDefMethodMutatorMixin: any = {
   compose: calciumDefMutatorMixin.compose,
@@ -159,32 +153,32 @@ const calciumDefMethodMutatorMixin: any = {
   saveExtraState: calciumDefMutatorMixin.saveExtraState,
   loadExtraState: calciumDefMutatorMixin.loadExtraState,
   updateShape() {
-    let labelStr = ""
+    let labelStr = "";
     if (this.countOfParameters > 0) {
       if (this.parameters) {
-        labelStr = `(self, ${this.parameters.join(", ")}):`
+        labelStr = `(self, ${this.parameters.join(", ")}):`;
       }
     } else {
-      labelStr = "(self):"
+      labelStr = "(self):";
     }
-    Blockly.Events.disable()
+    Blockly.Events.disable();
     try {
-      this.setFieldValue(labelStr, "LABELS")
+      this.setFieldValue(labelStr, "LABELS");
     } finally {
-      Blockly.Events.enable()
+      Blockly.Events.enable();
     }
   },
-}
+};
 
 Blockly.Extensions.registerMutator(
   CALCIUM_DEF_METHOD_MUTATOR_NAME,
   calciumDefMethodMutatorMixin,
   undefined,
-  [CALCIUM_DEF_PARAM_NAME]
-)
+  [CALCIUM_DEF_PARAM_NAME],
+);
 
 const calciumDefMethodBlock: {
-  [key: string]: BlockDefinition
+  [key: string]: BlockDefinition;
 } = {
   [CALCIUM_DEF_METHOD_NAME]: {
     init() {
@@ -216,11 +210,11 @@ const calciumDefMethodBlock: {
         tooltip: tooltipManager.getValue("CALCIUM_DEF_METHOD_TOOLTIP"),
         helpUrl: "",
         mutator: CALCIUM_DEF_METHOD_MUTATOR_NAME,
-      })
-      this.countOfParameters = 0
-      this.updateShape()
+      });
+      this.countOfParameters = 0;
+      this.updateShape();
     },
   },
-}
+};
 
-Blockly.common.defineBlocks(calciumDefMethodBlock)
+Blockly.common.defineBlocks(calciumDefMethodBlock);

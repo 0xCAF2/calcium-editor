@@ -7,7 +7,7 @@ lastUpdated: true
 
 # Tutorial
 
- "Calcium Editor" is a block editor designed to help you learn programming.
+"Calcium Editor" is a block editor designed to help you learn programming.
 You can assemble Python-like code using blocks and run it.
 
 ## Adding a block by dragging

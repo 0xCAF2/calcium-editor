@@ -1,5 +1,5 @@
-import { calciumGenerator } from "."
+import { calciumGenerator } from ".";
 
-calciumGenerator.forBlock['calcium_none'] = (_) => {
-  return ['null', 0]
-}
+calciumGenerator.forBlock["calcium_none"] = () => {
+  return ["null", 0];
+};

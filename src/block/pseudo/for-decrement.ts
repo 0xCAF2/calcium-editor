@@ -1,9 +1,9 @@
-import * as Blockly from "blockly"
+import * as Blockly from "blockly";
 // @ts-ignore
-import { BlockDefinition } from "blockly/core/blocks"
-import { tooltipManager } from "../../constant-manager"
+import { BlockDefinition } from "blockly/core/blocks";
+import { tooltipManager } from "../../constant-manager";
 
-const PSEUDO_FOR_DECREMENT_NAME = "pseudo_for_decrement"
+const PSEUDO_FOR_DECREMENT_NAME = "pseudo_for_decrement";
 
 const pseudoForDecrement: BlockDefinition = {
   type: PSEUDO_FOR_DECREMENT_NAME,
@@ -61,6 +61,6 @@ const pseudoForDecrement: BlockDefinition = {
   colour: 330,
   tooltip: tooltipManager.getValue("PSEUDO_FOR_DECREMENT_TOOLTIP"),
   helpUrl: "",
-}
+};
 
-Blockly.common.defineBlocksWithJsonArray([pseudoForDecrement])
+Blockly.common.defineBlocksWithJsonArray([pseudoForDecrement]);

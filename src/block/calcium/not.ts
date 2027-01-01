@@ -1,31 +1,31 @@
-import * as Blockly from 'blockly'
+import * as Blockly from "blockly";
 // @ts-ignore
-import { BlockDefinition } from 'blockly/core/blocks'
-import { tooltipManager } from '../../constant-manager'
+import { BlockDefinition } from "blockly/core/blocks";
+import { tooltipManager } from "../../constant-manager";
 
-const CALCIUM_NOT_NAME = 'calcium_not'
+const CALCIUM_NOT_NAME = "calcium_not";
 
 const calciumNot: BlockDefinition = {
   type: CALCIUM_NOT_NAME,
-  message0: 'not %1',
+  message0: "not %1",
   args0: [
     {
-      type: 'input_value',
-      name: 'VALUE',
+      type: "input_value",
+      name: "VALUE",
       check: [
-        'calcium_variable',
-        'calcium_attribute',
-        'calcium_subscript',
-        'calcium_call',
-        'Boolean',
+        "calcium_variable",
+        "calcium_attribute",
+        "calcium_subscript",
+        "calcium_call",
+        "Boolean",
       ],
     },
   ],
   inputsInline: true,
-  output: 'Boolean',
+  output: "Boolean",
   colour: 120,
-  tooltip: tooltipManager.getValue('CALCIUM_NOT_TOOLTIP'),
-  helpUrl: '',
-}
+  tooltip: tooltipManager.getValue("CALCIUM_NOT_TOOLTIP"),
+  helpUrl: "",
+};
 
-Blockly.defineBlocksWithJsonArray([calciumNot])
+Blockly.defineBlocksWithJsonArray([calciumNot]);
