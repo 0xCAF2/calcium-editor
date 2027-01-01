@@ -1,9 +1,9 @@
-import * as Blockly from "blockly"
+import * as Blockly from "blockly";
 // @ts-ignore
-import { BlockDefinition } from "blockly/core/blocks"
-import { tooltipManager } from "../../constant-manager"
+import { BlockDefinition } from "blockly/core/blocks";
+import { tooltipManager } from "../../constant-manager";
 
-const PSEUDO_NOT_NAME = "pseudo_not"
+const PSEUDO_NOT_NAME = "pseudo_not";
 
 const pseudoNot: BlockDefinition = {
   type: PSEUDO_NOT_NAME,
@@ -26,6 +26,6 @@ const pseudoNot: BlockDefinition = {
   colour: 210,
   tooltip: tooltipManager.getValue("PSEUDO_NOT_TOOLTIP"),
   helpUrl: "",
-}
+};
 
-Blockly.defineBlocksWithJsonArray([pseudoNot])
+Blockly.defineBlocksWithJsonArray([pseudoNot]);

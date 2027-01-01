@@ -2,27 +2,27 @@ import {
   appendRuntimeOutput,
   appendRuntimeError,
   enableRuntimeInput,
-} from "../ui/dialog/runtime-dialog"
-import * as runButton from "../ui/state/run-button-state"
+} from "../ui/dialog/runtime-dialog";
+import * as runButton from "../ui/state/run-button-state";
 
 export function createWorker(): Worker {
-  const blob = new Blob([workerCode], { type: "text/javascript" })
-  const workerUrl = URL.createObjectURL(blob)
-  const worker = new Worker(workerUrl, { type: "module" })
-  URL.revokeObjectURL(workerUrl)
+  const blob = new Blob([workerCode], { type: "text/javascript" });
+  const workerUrl = URL.createObjectURL(blob);
+  const worker = new Worker(workerUrl, { type: "module" });
+  URL.revokeObjectURL(workerUrl);
   worker.onmessage = (event) => {
-    const message = event.data
+    const message = event.data;
     if (message.loaded) {
-      runButton.buttonState.current = runButton.enabledState
+      runButton.buttonState.current = runButton.enabledState;
     } else if (message.output || message.output === "") {
-      appendRuntimeOutput(message.output)
+      appendRuntimeOutput(message.output);
     } else if (message.error) {
-      appendRuntimeError(message.error.join("\n"))
+      appendRuntimeError(message.error.join("\n"));
     } else if (message.input || message.input === "") {
-      enableRuntimeInput(message.input)
+      enableRuntimeInput(message.input);
     }
-  }
-  return worker
+  };
+  return worker;
 }
 
 const workerCode = `import { loadPyodide } from "https://cdn.jsdelivr.net/pyodide/v314.0.8/full/pyodide.mjs"
@@ -82,4 +82,4 @@ onmessage = async (event) => {
     postMessage({ error: error.slice(-2, -1) })
   }
 }
-`
+`;

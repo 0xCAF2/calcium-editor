@@ -1,8 +1,8 @@
-import { calciumGenerator } from "."
+import { calciumGenerator } from ".";
 
-const self = calciumGenerator
+const self = calciumGenerator;
 
 calciumGenerator.forBlock["calcium_import"] = (block) => {
-  const moduleName = block.getField('NAME')?.getText()
-  return JSON.stringify([self.indent, [], 'import', moduleName]) + ','
-}
+  const moduleName = block.getField("NAME")?.getText();
+  return JSON.stringify([self.indent, [], "import", moduleName]) + ",";
+};

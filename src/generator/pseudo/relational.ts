@@ -1,4 +1,3 @@
-import { calciumGenerator } from "../calcium"
+import { calciumGenerator } from "../calcium";
 
-calciumGenerator.forBlock["pseudo_relational"] =
-  calciumGenerator.forBlock["calcium_relational"]
+calciumGenerator.forBlock["pseudo_relational"] = calciumGenerator.forBlock["calcium_relational"];

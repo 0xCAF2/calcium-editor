@@ -1,27 +1,27 @@
-import * as Blockly from "blockly"
-import "./message"
-import "./tooltip"
-import * as Lang from "blockly/msg/en"
-import type { LocalizedString } from ".."
-import "../../generator/calcium"
+import * as Blockly from "blockly";
+import "./message";
+import "./tooltip";
+import * as Lang from "blockly/msg/en";
+import type { LocalizedString } from "..";
+import "../../generator/calcium";
 
 // @ts-ignore
-Blockly.setLocale(Lang)
+Blockly.setLocale(Lang);
 
 export class EnUsLocalization implements LocalizedString {
-  helpUrl = "https://0xcaf2.dev/docs/calcium-editor/"
+  helpUrl = "https://0xcaf2.dev/docs/calcium-editor/";
 
-  savedFile = "Saved file"
-  noFiles = "No files saved."
+  savedFile = "Saved file";
+  noFiles = "No files saved.";
 
-  run = "Run"
-  stop = "Stop"
+  run = "Run";
+  stop = "Stop";
 
-  input = "Input"
+  input = "Input";
 }
 
 export function buildLocalization(): LocalizedString {
-  return new EnUsLocalization()
+  return new EnUsLocalization();
 }
 
 export const toolbox: Blockly.utils.toolbox.ToolboxDefinition = {
@@ -377,4 +377,4 @@ export const toolbox: Blockly.utils.toolbox.ToolboxDefinition = {
       ],
     },
   ],
-}
+};

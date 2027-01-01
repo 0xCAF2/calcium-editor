@@ -1,29 +1,29 @@
-import * as Blockly from "blockly"
-import "./message"
-import "./tooltip"
-import * as Lang from "blockly/msg/ja"
-import type { LocalizedString } from ".."
-import "../../block/pseudo"
-import "../../generator/calcium"
-import "../../generator/pseudo"
+import * as Blockly from "blockly";
+import "./message";
+import "./tooltip";
+import * as Lang from "blockly/msg/ja";
+import type { LocalizedString } from "..";
+import "../../block/pseudo";
+import "../../generator/calcium";
+import "../../generator/pseudo";
 
 // @ts-ignore
-Blockly.setLocale(Lang)
+Blockly.setLocale(Lang);
 
 export class JaJpLocalization implements LocalizedString {
-  helpUrl = "https://0xcaf2.dev/docs/calcium-editor/ja/"
+  helpUrl = "https://0xcaf2.dev/docs/calcium-editor/ja/";
 
-  savedFile = "保存ファイル"
-  noFiles = "保存されたファイルはありません。"
+  savedFile = "保存ファイル";
+  noFiles = "保存されたファイルはありません。";
 
-  run = "実行する"
-  stop = "実行を終了する"
+  run = "実行する";
+  stop = "実行を終了する";
 
-  input = "入力する"
+  input = "入力する";
 }
 
 export function buildLocalization() {
-  return new JaJpLocalization()
+  return new JaJpLocalization();
 }
 
 export const toolbox: Blockly.utils.toolbox.ToolboxDefinition = {
@@ -50,32 +50,6 @@ export const toolbox: Blockly.utils.toolbox.ToolboxDefinition = {
         },
         {
           kind: "block",
-          type: "pseudo_assignment",
-          inputs: {
-            REF: {
-              shadow: {
-                type: "pseudo_variable",
-              },
-            },
-            VALUE: {
-              shadow: {
-                type: "calcium_number",
-              },
-            },
-          },
-        },
-        {
-          kind: "block",
-          type: "pseudo_print",
-        },
-      ],
-    },
-    {
-      kind: "category",
-      name: "演算",
-      contents: [
-        {
-          kind: "block",
           type: "pseudo_arithmetic",
           inputs: {
             LEFT: {
@@ -95,19 +69,23 @@ export const toolbox: Blockly.utils.toolbox.ToolboxDefinition = {
         },
         {
           kind: "block",
-          type: "pseudo_relational",
+          type: "pseudo_assignment",
           inputs: {
-            LEFT: {
+            REF: {
               shadow: {
                 type: "pseudo_variable",
               },
             },
-            RIGHT: {
+            VALUE: {
               shadow: {
                 type: "calcium_number",
               },
             },
           },
+        },
+        {
+          kind: "block",
+          type: "pseudo_print",
         },
       ],
     },
@@ -201,6 +179,22 @@ export const toolbox: Blockly.utils.toolbox.ToolboxDefinition = {
       kind: "category",
       name: "条件分岐",
       contents: [
+        {
+          kind: "block",
+          type: "pseudo_relational",
+          inputs: {
+            LEFT: {
+              shadow: {
+                type: "pseudo_variable",
+              },
+            },
+            RIGHT: {
+              shadow: {
+                type: "calcium_number",
+              },
+            },
+          },
+        },
         {
           kind: "block",
           type: "pseudo_logical",
@@ -424,4 +418,4 @@ export const toolbox: Blockly.utils.toolbox.ToolboxDefinition = {
       ],
     },
   ],
-}
+};

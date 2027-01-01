@@ -1,11 +1,11 @@
 export type LocalizedString = {
-  helpUrl: string
+  helpUrl: string;
 
-  savedFile: string
-  noFiles: string
+  savedFile: string;
+  noFiles: string;
 
-  run: string
-  stop: string
+  run: string;
+  stop: string;
 
-  input: string
-}
+  input: string;
+};

@@ -1,15 +1,15 @@
-import * as Blockly from "blockly"
+import * as Blockly from "blockly";
 // @ts-ignore
-import { BlockDefinition } from "blockly/core/blocks"
-import { messageManager, tooltipManager } from "../../constant-manager"
-import { allTypesForCheck } from "../type-check/all-types"
-import { CALCIUM_KWARG_NAME } from "./kwarg"
+import { BlockDefinition } from "blockly/core/blocks";
+import { messageManager, tooltipManager } from "../../constant-manager";
+import { allTypesForCheck } from "../type-check/all-types";
+import { CALCIUM_KWARG_NAME } from "./kwarg";
 
-const CALCIUM_CALL_NAME = "calcium_call"
-const CALCIUM_CALL_ARG_NAME = "calcium_call_arg"
-const CALCIUM_CALL_ARG_CONTAINER_NAME = "calcium_call_arg_container"
+const CALCIUM_CALL_NAME = "calcium_call";
+const CALCIUM_CALL_ARG_NAME = "calcium_call_arg";
+const CALCIUM_CALL_ARG_CONTAINER_NAME = "calcium_call_arg_container";
 
-const CALCIUM_CALL_MUTATOR_NAME = "calcium_call_mutator"
+const CALCIUM_CALL_MUTATOR_NAME = "calcium_call_mutator";
 
 Blockly.common.defineBlocks({
   [CALCIUM_CALL_NAME]: {
@@ -29,113 +29,109 @@ Blockly.common.defineBlocks({
         tooltip: tooltipManager.getValue("CALCIUM_CALL_TOOLTIP"),
         helpUrl: "",
         mutator: CALCIUM_CALL_MUTATOR_NAME,
-      })
-      this.setInputsInline(true)
-      this.countOfArguments = 0
-      this.updateShape()
+      });
+      this.setInputsInline(true);
+      this.countOfArguments = 0;
+      this.updateShape();
     },
   },
-})
+});
 
 Blockly.Extensions.registerMutator(
   CALCIUM_CALL_MUTATOR_NAME,
   {
     compose(containerBlock: Blockly.Block) {
-      let itemBlock: any = containerBlock.getInputTargetBlock("ARGS")
-      const connections: any[] = []
+      let itemBlock: any = containerBlock.getInputTargetBlock("ARGS");
+      const connections: any[] = [];
       while (itemBlock) {
-        connections.push(itemBlock.valueConnection_)
-        itemBlock =
-          itemBlock.nextConnection && itemBlock.nextConnection.targetBlock()
+        connections.push(itemBlock.valueConnection_);
+        itemBlock = itemBlock.nextConnection && itemBlock.nextConnection.targetBlock();
       }
       for (let i = 0; i < this.countOfArguments; ++i) {
-        const connection = this.getInput("ARG" + i).connection.targetConnection
+        const connection = this.getInput("ARG" + i).connection.targetConnection;
         if (connection && connections.indexOf(connection) === -1) {
-          connection.disconnect()
+          connection.disconnect();
         }
       }
-      this.countOfArguments = connections.length
-      this.updateShape()
+      this.countOfArguments = connections.length;
+      this.updateShape();
       for (let i = 0; i < this.countOfArguments; ++i) {
-        connections[i]?.reconnect(this, "ARG" + i)
+        connections[i]?.reconnect(this, "ARG" + i);
       }
     },
     decompose(workspace: Blockly.Workspace) {
       const containerBlock = workspace.newBlock(
         CALCIUM_CALL_ARG_CONTAINER_NAME,
-      ) as Blockly.BlockSvg
-      containerBlock.initSvg()
-      let connection = containerBlock.getInput("ARGS")?.connection
+      ) as Blockly.BlockSvg;
+      containerBlock.initSvg();
+      let connection = containerBlock.getInput("ARGS")?.connection;
       for (let i = 0; i < this.countOfArguments; ++i) {
-        const itemBlock = workspace.newBlock(
-          CALCIUM_CALL_ARG_NAME,
-        ) as Blockly.BlockSvg
-        itemBlock.initSvg()
+        const itemBlock = workspace.newBlock(CALCIUM_CALL_ARG_NAME) as Blockly.BlockSvg;
+        itemBlock.initSvg();
         if (connection && itemBlock.previousConnection) {
-          connection.connect(itemBlock.previousConnection)
+          connection.connect(itemBlock.previousConnection);
         }
-        connection = itemBlock.nextConnection
+        connection = itemBlock.nextConnection;
       }
-      return containerBlock
+      return containerBlock;
     },
     saveExtraState() {
       return {
         countOfArguments: this.countOfArguments,
-      }
+      };
     },
 
     loadExtraState(state: any) {
-      this.countOfArguments = state["countOfArguments"]
-      this.updateShape()
+      this.countOfArguments = state["countOfArguments"];
+      this.updateShape();
     },
     saveConnections(containerBlock: Blockly.Block) {
-      let itemBlock = containerBlock.getInputTargetBlock("ARGS") as any
-      let i = 0
+      let itemBlock = containerBlock.getInputTargetBlock("ARGS") as any;
+      let i = 0;
       while (itemBlock) {
-        const input = this.getInput("ARG" + i)
-        itemBlock.valueConnection_ = input && input.connection.targetConnection
-        ++i
-        itemBlock =
-          itemBlock.nextConnection && itemBlock.nextConnection.targetBlock()
+        const input = this.getInput("ARG" + i);
+        itemBlock.valueConnection_ = input && input.connection.targetConnection;
+        ++i;
+        itemBlock = itemBlock.nextConnection && itemBlock.nextConnection.targetBlock();
       }
     },
     updateShape() {
       if (this.getInput("CLOSE_PAREN")) {
-        this.removeInput("CLOSE_PAREN")
+        this.removeInput("CLOSE_PAREN");
       }
-      let i
+      let i;
       for (i = 0; i < this.countOfArguments; ++i) {
         if (!this.getInput("ARG" + i)) {
-          const input = this.appendValueInput("ARG" + i)
-          input.init()
-          const checker = allTypesForCheck.concat([CALCIUM_KWARG_NAME])
-          input.setCheck(checker)
+          const input = this.appendValueInput("ARG" + i);
+          input.init();
+          const checker = allTypesForCheck.concat([CALCIUM_KWARG_NAME]);
+          input.setCheck(checker);
           if (i === 0) {
-            input.appendField("(")
+            input.appendField("(");
           } else {
-            input.appendField(",")
+            input.appendField(",");
           }
         }
       }
       if (i > 0) {
-        const dummy = this.appendDummyInput("CLOSE_PAREN")
-        dummy.appendField(")")
+        const dummy = this.appendDummyInput("CLOSE_PAREN");
+        dummy.appendField(")");
       }
       if (i === 0 && !this.getInput("PAREN")) {
-        const dummy = this.appendDummyInput("PAREN")
-        dummy.appendField("( )")
+        const dummy = this.appendDummyInput("PAREN");
+        dummy.appendField("( )");
       } else if (i !== 0 && this.getInput("PAREN")) {
-        this.removeInput("PAREN")
+        this.removeInput("PAREN");
       }
       while (this.getInput("ARG" + i)) {
-        this.removeInput("ARG" + i)
-        ++i
+        this.removeInput("ARG" + i);
+        ++i;
       }
     },
   },
   undefined,
   [CALCIUM_CALL_ARG_NAME],
-)
+);
 
 const calciumCallArg: BlockDefinition = {
   type: CALCIUM_CALL_ARG_NAME,
@@ -146,7 +142,7 @@ const calciumCallArg: BlockDefinition = {
   colour: 120,
   tooltip: tooltipManager.getValue("CALCIUM_CALL_ARG_TOOLTIP"),
   helpUrl: "",
-}
+};
 
 const calciumCallArgContainer: BlockDefinition = {
   type: CALCIUM_CALL_ARG_CONTAINER_NAME,
@@ -160,6 +156,6 @@ const calciumCallArgContainer: BlockDefinition = {
   colour: 120,
   tooltip: tooltipManager.getValue("CALCIUM_CALL_ARG_CONTAINER_TOOLTIP"),
   helpUrl: "",
-}
+};
 
-Blockly.defineBlocksWithJsonArray([calciumCallArg, calciumCallArgContainer])
+Blockly.defineBlocksWithJsonArray([calciumCallArg, calciumCallArgContainer]);

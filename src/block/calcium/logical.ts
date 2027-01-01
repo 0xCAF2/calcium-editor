@@ -1,52 +1,52 @@
-import * as Blockly from 'blockly'
+import * as Blockly from "blockly";
 // @ts-ignore
-import { BlockDefinition } from 'blockly/core/blocks'
-import { tooltipManager } from '../../constant-manager'
+import { BlockDefinition } from "blockly/core/blocks";
+import { tooltipManager } from "../../constant-manager";
 
-const CALCIUM_LOGICAL_NAME = 'calcium_logical'
+const CALCIUM_LOGICAL_NAME = "calcium_logical";
 
 const calciumLogical: BlockDefinition = {
   type: CALCIUM_LOGICAL_NAME,
-  message0: '%1 %2 %3',
+  message0: "%1 %2 %3",
   args0: [
     {
-      type: 'input_value',
-      name: 'LEFT',
+      type: "input_value",
+      name: "LEFT",
       check: [
-        'Boolean',
-        'calcium_variable',
-        'calcium_attribute',
-        'calcium_call',
-        'calcium_subscript',
-        'calcium_arithmetic',
+        "Boolean",
+        "calcium_variable",
+        "calcium_attribute",
+        "calcium_call",
+        "calcium_subscript",
+        "calcium_arithmetic",
       ],
     },
     {
-      type: 'field_dropdown',
-      name: 'OP',
+      type: "field_dropdown",
+      name: "OP",
       options: [
-        ['and', 'and'],
-        ['or', 'or'],
+        ["and", "and"],
+        ["or", "or"],
       ],
     },
     {
-      type: 'input_value',
-      name: 'RIGHT',
+      type: "input_value",
+      name: "RIGHT",
       check: [
-        'Boolean',
-        'calcium_variable',
-        'calcium_attribute',
-        'calcium_call',
-        'calcium_subscript',
-        'calcium_arithmetic',
+        "Boolean",
+        "calcium_variable",
+        "calcium_attribute",
+        "calcium_call",
+        "calcium_subscript",
+        "calcium_arithmetic",
       ],
     },
   ],
   inputsInline: true,
-  output: 'Boolean',
+  output: "Boolean",
   colour: 120,
-  tooltip: tooltipManager.getValue('CALCIUM_LOGICAL_TOOLTIP'),
-  helpUrl: '',
-}
+  tooltip: tooltipManager.getValue("CALCIUM_LOGICAL_TOOLTIP"),
+  helpUrl: "",
+};
 
-Blockly.defineBlocksWithJsonArray([calciumLogical])
+Blockly.defineBlocksWithJsonArray([calciumLogical]);

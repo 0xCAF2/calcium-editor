@@ -1,9 +1,9 @@
-import * as Blockly from "blockly"
+import * as Blockly from "blockly";
 // @ts-ignore
-import { BlockDefinition } from "blockly/core/blocks"
-import { tooltipManager } from "../../constant-manager"
+import { BlockDefinition } from "blockly/core/blocks";
+import { tooltipManager } from "../../constant-manager";
 
-const PSEUDO_ARITHMETIC_NAME = "pseudo_arithmetic"
+const PSEUDO_ARITHMETIC_NAME = "pseudo_arithmetic";
 
 const pseudoArithmetic: BlockDefinition = {
   type: PSEUDO_ARITHMETIC_NAME,
@@ -54,6 +54,6 @@ const pseudoArithmetic: BlockDefinition = {
   colour: 210,
   tooltip: tooltipManager.getValue("PSEUDO_ARITHMETIC_TOOLTIP"),
   helpUrl: "",
-}
+};
 
-Blockly.defineBlocksWithJsonArray([pseudoArithmetic])
+Blockly.defineBlocksWithJsonArray([pseudoArithmetic]);

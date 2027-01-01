@@ -1,17 +1,17 @@
-import * as Blockly from 'blockly'
+import * as Blockly from "blockly";
 // @ts-ignore
-import { BlockDefinition } from 'blockly/core/blocks'
-import { tooltipManager } from '../../constant-manager'
+import { BlockDefinition } from "blockly/core/blocks";
+import { tooltipManager } from "../../constant-manager";
 
-const CALCIUM_DICT_NAME = 'calcium_dict'
+const CALCIUM_DICT_NAME = "calcium_dict";
 
 const calciumDictBlock: BlockDefinition = {
   type: CALCIUM_DICT_NAME,
-  message0: '{ }',
-  output: 'calcium_dict',
+  message0: "{ }",
+  output: "calcium_dict",
   colour: 120,
-  tooltip: tooltipManager.getValue('CALCIUM_DICT_TOOLTIP'),
-  helpUrl: '',
-}
+  tooltip: tooltipManager.getValue("CALCIUM_DICT_TOOLTIP"),
+  helpUrl: "",
+};
 
-Blockly.defineBlocksWithJsonArray([calciumDictBlock])
+Blockly.defineBlocksWithJsonArray([calciumDictBlock]);

@@ -1,44 +1,40 @@
-import * as l10n from "."
-import "./message"
-import "./tooltip"
-import "../../generator/calcium"
-import "../../generator/pseudo"
+import * as l10n from ".";
+import { editorState } from "../../ui/state/editor-state";
+import { Caed } from "../../caed";
 
-import { editorState } from "../../ui/state/editor-state"
-import { Caed } from "../../caed"
+editorState.l10n = l10n.buildLocalization();
 
-editorState.l10n = l10n.buildLocalization()
-
-const caed = new Caed()
+const caed = new Caed();
 caed.options = {
   toolbox: l10n.toolbox,
-}
-const menuDiv = document.createElement("div")
-menuDiv.id = "menu"
-document.body.appendChild(menuDiv)
-const parentDiv = document.createElement("div")
-document.body.appendChild(parentDiv)
-caed.parent = parentDiv
+};
+const menuDiv = document.createElement("div");
+menuDiv.id = "menu";
+document.body.appendChild(menuDiv);
+const parentDiv = document.createElement("div");
+document.body.appendChild(parentDiv);
+caed.parent = parentDiv;
 
 Object.defineProperty(window, "高さ", {
-  set: function (value) {
-    caed.height = value
+  set(value) {
+    caed.height = value;
   },
   enumerable: true,
-})
+});
 
+// pre-defined blocks to load a workspace
 Object.defineProperty(window, "ブロック", {
-  set: function (value) {
-    caed.blocks = value
+  set(value) {
+    caed.blocks = value;
   },
   enumerable: true,
-})
+});
 
 Object.defineProperty(window, "エディタを表示する", {
-  get: function () {
+  get() {
     // This getter includes a call to buildEditor() as a side effect to localize
     // the build process.
-    return caed.build
+    return caed.build;
   },
   enumerable: true,
-})
+});

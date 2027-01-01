@@ -1,6 +1,6 @@
 {
   "name": "calcium-editor",
-  "version": "0.12.5",
+  "version": "0.12.6",
   "private": true,
   "type": "module",
   "scripts": {
@@ -8,17 +8,20 @@
     "dev": "bun run dev/index.ts",
     "build": "bun run clean && bun build public/en/index.html --root public --outdir ./docs && bun build public/ja/index.html --root public --outdir ./docs && bun build public/index.html --root public --outdir ./docs",
     "doc:dev": "bunx vitepress dev doc",
-    "doc:build": "bunx vitepress build doc"
+    "doc:build": "bunx vitepress build doc",
+    "prepare": "vp config"
   },
   "dependencies": {
     "@blockly/theme-dark": "^13.5.1",
     "blockly": "^13.5.1"
   },
   "devDependencies": {
-    "oxfmt": "^0.84.0",
-    "oxlint": "^1.99.0",
     "typescript": "^7.1.2",
-    "vite": "^8.4.6",
+    "vite": "npm:@voidzero-dev/vite-plus-core@8.4.5000",
+    "vite-plus": "1.12.0",
     "vitepress": "^1.6.4"
+  },
+  "overrides": {
+    "vite": "npm:@voidzero-dev/vite-plus-core@8.4.5000"
   }
 }
