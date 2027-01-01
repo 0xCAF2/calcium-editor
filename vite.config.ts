@@ -1,7 +1,7 @@
 import { defineConfig } from "vite-plus";
 
 export default defineConfig({
-  base: "/caed/",
+  base: "/calcium-editor/",
   staged: {
     "*": "vp check --fix",
   },
